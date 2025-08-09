@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+<title>Минималистичный Ч/Б Сайт с GSAP</title>
+
+<!-- Inter font -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+  /* === CSS RESET === */
+  *, *::before, *::after {
+    margin: 0; padding: 0; box-sizing: border-box;
+  }
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Inter', Helvetica, Arial, sans-serif;
+    background: #fff;
+    color: #000;
+  }
+  body {
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  /* === CSS VARIABLES === */
+  :root {
+    --black: #000;
+    --white: #fff;
+    --gray-light: #f7f7f7;
+    --gray-mid: #999;
+    --gray-dark: #222;
+    --spacing: 2rem;
+    --container-width: 1200px;
+    --btn-bg: #000;
+    --btn-hover-bg: #333;
+    --btn-color: #fff;
+  }
+
+  /* === GLOBAL STYLES === */
+  a {
+    color: var(--black);
+    text-decoration: none;
+    transition: color 0.3s ease;
+  }
+  a:hover {
+    color: var(--gray-dark);
+  }
+
+  button {
+    background-color: var(--btn-bg);
+    color: var(--btn-color);
+    border: none;
+    padding: 1rem 2rem;
+    font-weight: 700;
+    font-size: 1.1rem;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+  button:hover {
+    background-color: var(--btn-hover-bg);
+  }
+
+  h1, h2, h3 {
+    font-weight: 700;
+    margin-bottom: 1rem;
+  }
+
+  p {
+    color: var(--gray-dark);
+    font-weight: 400;
+    margin-bottom: 1.5rem;
+    max-width: 600px;
+  }
+
+  /* === CONTAINER === */
+  .container {
+    max-width: var(--container-width);
+    margin: 0 auto;
+    padding: 0 var(--spacing);
+  }
+
+  /* === HERO SECTION === */
+  section.hero {
+    position: relative;
+    padding: var(--spacing) 0 10rem;
+    background: var(--white);
+    overflow: hidden;
+  }
+
+  .hero-inner {
+    max-width: 800px;
+    margin: 0 auto 4rem;
+    text-align: center;
+    z-index: 10;
+    position: relative;
+  }
+
+  .hero h1 {
+    font-size: 3.6rem;
+    line-height: 1.1;
+    margin-bottom: 1rem;
+    letter-spacing: 0.04em;
+  }
+  .hero p {
+    font-size: 1.4rem;
+    color: var(--gray-mid);
+    margin-bottom: 2rem;
+  }
+
+  .hero button {
+    font-size: 1.3rem;
+  }
+
+  /* HERO IMAGES GRID - параллакс и наложение */
+  .hero-gallery {
+    position: relative;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: 300px 300px;
+    gap: 20px;
+    pointer-events: none;
+  }
+  .hero-gallery img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(100%);
+    opacity: 0.85;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    transition: transform 0.3s ease;
+    will-change: transform;
+  }
+  .hero-gallery img:hover {
+    opacity: 1;
+    transform: scale(1.05);
+    filter: grayscale(0%);
+  }
+
+  /* === ABOUT SECTION === */
+  section.about {
+    padding: var(--spacing) 0 8rem;
+    background: var(--gray-light);
+  }
+  .about-container {
+    display: flex;
+    max-width: var(--container-width);
+    margin: 0 auto;
+    gap: 4rem;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .about-text {
+    flex: 1 1 350px;
+    max-width: 600px;
+  }
+  .about-text h2 {
+    font-size: 2.6rem;
+    margin-bottom: 1rem;
+  }
+  .about-text p {
+    font-size: 1.15rem;
+    color: var(--gray-dark);
+  }
+
+  .about-images {
+    flex: 1 1 350px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: 200px 200px 200px;
+    gap: 20px;
+  }
+  .about-images img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(100%);
+    border-radius: 10px;
+    transition: filter 0.3s ease, transform 0.3s ease;
+  }
+  .about-images img:hover {
+    filter: grayscale(0%);
+    transform: scale(1.05);
+  }
+
+  /* === GALLERY SECTION === */
+  section.gallery {
+    padding: var(--spacing) 0 8rem;
+    background: var(--white);
+  }
+  .gallery-container {
+    max-width: var(--container-width);
+    margin: 0 auto;
+  }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+  }
+  .gallery-grid img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    filter: grayscale(100%);
+    border-radius: 8px;
+    transition: transform 0.3s ease, filter 0.3s ease;
+    cursor: pointer;
+  }
+  .gallery-grid img:hover {
+    filter: grayscale(0%);
+    transform: scale(1.05);
+    z-index: 10;
+  }
+
+  /* === CONTACT SECTION === */
+  section.contact {
+    background: var(--gray-light);
+    padding: var(--spacing) 0 6rem;
+  }
+  .contact-container {
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  .contact-container h2 {
+    text-align: center;
+    font-size: 2.4rem;
+    margin-bottom: 2rem;
+  }
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+  }
+  input, textarea {
+    font-family: inherit;
+    font-size: 1rem;
+    padding: 1rem;
+    border: 2px solid var(--gray-mid);
+    border-radius: 8px;
+    transition: border-color 0.3s ease;
+    resize: vertical;
+  }
+  input:focus, textarea:focus {
+    outline: none;
+    border-color: var(--black);
+  }
+  button[type="submit"] {
+    align-self: center;
+    width: 140px;
+  }
+
+  /* === MEDIA QUERIES === */
+  @media (max-width: 1024px) {
+    .hero-gallery {
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: 250px 250px;
+    }
+    .about-container {
+      gap: 2rem;
+    }
+    .about-images {
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 150px 150px 150px;
+    }
+    .gallery-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  @media (max-width: 768px) {
+    .hero h1 {
+      font-size: 2.8rem;
+    }
+    .hero-gallery {
+      grid-template-columns: repeat(2, 1fr);
+      grid-template-rows: 200px 200px;
+      gap: 15px;
+    }
+    .about-container {
+      flex-direction: column;
+      align-items: center;
+    }
+    .about-images {
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: auto;
+      gap: 15px;
+    }
+    .gallery-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 480px) {
+    .hero h1 {
+      font-size: 2.2rem;
+    }
+    .hero p {
+      font-size: 1rem;
+    }
+    .hero button {
+      padding: 0.8rem 1.5rem;
+      font-size: 1rem;
+    }
+    .hero-gallery {
+      grid-template-columns: 1fr;
+      grid-template-rows: repeat(6, 200px);
+      gap: 10px;
+    }
+    .gallery-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO SECTION -->
+<section class="hero" id="hero">
+  <div class="hero-inner container">
+    <h1>Минимализм в черно-белом стиле</h1>
+    <p>Красота, чистота и стиль — воплощение эстетики с плавными анимациями.</p>
+    <button id="cta-btn">Узнать больше</button>
+  </div>
+
+  <!-- ГАЛЕРЕЯ ИЗОБРАЖЕНИЙ В HERO СЕКЦИИ -->
+  <div class="hero-gallery">
+    <img src="https://picsum.photos/id/1015/600/400" alt="Hero Image 1" />
+    <img src="https://picsum.photos/id/1016/600/400" alt="Hero Image 2" />
+    <img src="https://picsum.photos/id/1024/600/400" alt="Hero Image 3" />
+    <img src="https://picsum.photos/id/1027/600/400" alt="Hero Image 4" />
+    <img src="https://picsum.photos/id/1031/600/400" alt="Hero Image 5" />
+    <img src="https://picsum.photos/id/1033/600/400" alt="Hero Image 6" />
+    <img src="https://picsum.photos/id/1035/600/400" alt="Hero Image 7" />
+    <img src="https://picsum.photos/id/1039/600/400" alt="Hero Image 8" />
+  </div>
+</section>
+
+<!-- ABOUT SECTION -->
+<section class="about" id="about">
+  <div class="about-container container">
+    <div class="about-text">
+      <h2>О нашем подходе</h2>
+      <p>Мы создаём сайты, в которых минимум элементов, максимум эстетики. Чистый дизайн с акцентом на контент и простоту восприятия. Черно-белая палитра подчёркивает элегантность и фокусирует внимание на главном.</p>
+      <p>Каждый элемент проработан до мелочей: от шрифтов до анимаций и расположения изображений. Наши проекты вдохновляют, помогают рассказывать истории и привлекать аудиторию.</p>
+    </div>
+    <div class="about-images">
+      <img src="https://picsum.photos/id/1041/400/300" alt="About Image 1" />
+      <img src="https://picsum.photos/id/1043/400/300" alt="About Image 2" />
+      <img src="https://picsum.photos/id/1045/400/300" alt="About Image 3" />
+      <img src="https://picsum.photos/id/1047/400/300" alt="About Image 4" />
+      <img src="https://picsum.photos/id/1049/400/300" alt="About Image 5" />
+      <img src="https://picsum.photos/id/1051/400/300" alt="About Image 6" />
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY SECTION -->
+<section class="gallery" id="gallery">
+  <div class="gallery-container container">
+    <h2>Галерея</h2>
+    <div class="gallery-grid">
+      <img src="https://picsum.photos/id/1053/400/300" alt="Gallery Image 1" />
+      <img src="https://picsum.photos/id/1055/400/300" alt="Gallery Image 2" />
+      <img src="https://picsum.photos/id/1057/400/300" alt="Gallery Image 3" />
+      <img src="https://picsum.photos/id/1059/400/300" alt="Gallery Image 4" />
+      <img src="https://picsum.photos/id/1061/400/300" alt="Gallery Image 5" />
+      <img src="https://picsum.photos/id/1063/400/300" alt="Gallery Image 6" />
+      <img src="https://picsum.photos/id/1065/400/300" alt="Gallery Image 7" />
+      <img src="https://picsum.photos/id/1067/400/300" alt="Gallery Image 8" />
+      <img src="https://picsum.photos/id/1069/400/300" alt="Gallery Image 9" />
+      <img src="https://picsum.photos/id/1071/400/300" alt="Gallery Image 10" />
+      <img src="https://picsum.photos/id/1073/400/300" alt="Gallery Image 11" />
+      <img src="https://picsum.photos/id/1075/400/300" alt="Gallery Image 12" />
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT SECTION -->
+<section class="contact" id="contact">
+  <div class="contact-container container">
+    <h2>Свяжитесь с нами</h2>
+    <form id="contact-form" action="#" method="POST">
+      <input type="text" name="name" placeholder="Ваше имя" required />
+      <input type="email" name="email" placeholder="Email" required />
+      <textarea name="message" rows="5" placeholder="Ваше сообщение" required></textarea>
+      <button type="submit">Отправить</button>
+    </form>
+  </div>
+</section>
+
+<!-- GSAP и ScrollTrigger CDN -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+<script>
+  // Анимация Hero заголовка и кнопки
+  gsap.from(".hero-inner h1", { opacity: 0, y: 50, duration: 1, ease: "power3.out" });
+  gsap.from(".hero-inner p", { opacity: 0, y: 60, duration: 1, delay: 0.3, ease: "power3.out" });
+  gsap.from(".hero-inner button", { opacity: 0, y: 70, duration: 1, delay: 0.5, ease: "power3.out" });
+
+  // Параллакс эффект для изображений в Hero
+  const heroImages = gsap.utils.toArray(".hero-gallery img");
+
+  heroImages.forEach((img, i) => {
+    gsap.fromTo(img,
+      { y: 30 * (i + 1), opacity: 0 },
+      {
+        y: 0,
+        opacity: 0.85,
+        delay: 0.2 * i,
+        duration: 1.5,
+        ease: "power4.out",
+        scrollTrigger: {
+          trigger: img,
+          start: "top 80%",
+          toggleActions: "play none none reverse"
+        }
+      }
+    );
+  });
+
+  // Анимация появления блоков About при скролле
+  gsap.utils.toArray(".about-text, .about-images img").forEach(elem => {
+    gsap.from(elem, {
+      opacity: 0,
+      y: 40,
+      duration: 1,
+      ease: "power3.out",
+      scrollTrigger: {
+        trigger: elem,
+        start: "top 90%",
+        toggleActions: "play none none reverse"
+      }
+    });
+  });
+
+  // Анимация появления галереи
+  gsap.utils.toArray(".gallery-grid img").forEach(img => {
+    gsap.from(img, {
+      opacity: 0,
+      scale: 0.85,
+      duration: 1,
+      ease: "power2.out",
+      scrollTrigger: {
+        trigger: img,
+        start: "top 95%",
+        toggleActions: "play none none reverse"
+      }
+    });
+  });
+
+  // Анимация формы контактной секции
+  gsap.from("#contact-form", {
+    opacity: 0,
+    y: 60,
+    duration: 1.2,
+    ease: "power3.out",
+    scrollTrigger: {
+      trigger: "#contact-form",
+      start: "top 80%",
+      toggleActions: "play none none reverse"
+    }
+  });
+</script>
+
+</body>
+</html>
